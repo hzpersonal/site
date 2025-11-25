@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZenSite Pro</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      color: white;
+      overflow: hidden;
+      background: black;
+    }
+
+    /* ===================== HERO PAGE ===================== */
+    #hero {
+      height: 100vh;
+      width: 100vw;
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+      transition: 0.8s;
+    }
+
+    #hero video.bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.25) saturate(1.4);
+    }
+
+    .hero-content {
+      z-index: 10;
+      max-width: 800px;
+    }
+
+    .logo {
+      font-size: 6rem;
+      font-weight: 900;
+      color: #00fff7;
+      text-shadow: 0 0 25px #00fff7, 0 0 60px #00fff7;
+      animation: neonGlow 3s infinite;
+      transform-style: preserve-3d;
+      animation: logo3d 6s infinite alternate ease-in-out;
+    }
+
+    @keyframes logo3d {
+      0% { transform: rotateY(0deg); }
+      100% { transform: rotateY(25deg); }
+    }
+
+    @keyframes neonGlow {
+      0% { text-shadow: 0 0 20px #00fff7; }
+      50% { text-shadow: 0 0 50px #00fff7; }
+      100% { text-shadow: 0 0 20px #00fff7; }
+    }
+
+    .hero-text {
+      margin-top: 15px;
+      font-size: 2rem;
+      font-weight: 300;
+    }
+
+    .btn-continuar {
+      margin-top: 35px;
+      padding: 18px 50px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #000;
+      background: #00fff7;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 0 25px #00fff7;
+      transition: 0.25s;
+    }
+
+    .btn-continuar:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 40px #00fff7;
+    }
+
+    footer {
+      position: absolute;
+      bottom: 15px;
+      width: 100%;
+      text-align: center;
+      font-size: 1rem;
+      opacity: 0.8;
+      z-index: 10;
+    }
+
+    /* ===================== PLANES PAGE ===================== */
+    #planesPage {
+      position: absolute;
+      top: 0;
+      left: 100%;
+      width: 100vw;
+      height: 100vh;
+      background: #060606;
+      padding: 40px;
+      overflow-y: auto;
+      transition: 0.8s;
+      text-align: center;
+    }
+
+    .card-container {
+      margin-top: 40px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+    }
+
+    .plan-card {
+      background: #0f0f0f;
+      width: 300px;
+      padding: 25px;
+      border-radius: 20px;
+      border: 1px solid #00fff750;
+      box-shadow: 0 0 20px #00fff735;
+      transition: 0.3s;
+    }
+
+    .plan-card:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 0 40px #00fff7a0;
+    }
+
+    .plan-title { font-size: 1.8rem; color: #00fff7; }
+    .plan-price { font-size: 2.3rem; margin: 15px 0; }
+
+    .plan-btn {
+      padding: 12px 30px;
+      border-radius: 40px;
+      background: #00fff7;
+      border: none;
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* ===================== PAGE 3 RESEÑAS ===================== */
+    #resenasPage {
+      position: absolute;
+      top: 0;
+      left: 200%;
+      width: 100vw;
+      height: 100vh;
+      background: #050505;
+      padding: 40px;
+      overflow-y: auto;
+      transition: 0.8s;
+      text-align: center;
+    }
+
+    .review-slider {
+      margin-top: 40px;
+      width: 90%;
+      margin-left: auto;
+      margin-right: auto;
+      overflow: hidden;
+    }
+
+    .track {
+      display: flex;
+      gap: 40px;
+      animation: scroll 22s linear infinite;
+    }
+
+    .review-box {
+      background: #111;
+      width: 320px;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 0 20px #00fff740;
+      font-size: 1.2rem;
+    }
+
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .btn-next {
+      margin-top: 30px;
+      padding: 14px 40px;
+      background: #00fff7;
+      border-radius: 40px;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- ============== HERO ============== -->
+<section id="hero">
+  <video class="bg" autoplay muted loop src="https://cdn.pixabay.com/vimeo/241743126/cyber-12508.mp4?width=1280"></video>
+
+  <div class="hero-content">
+    <div class="logo">ZenSite Pro</div>
+    <div class="hero-text">Llevamos tu negocio al siguiente nivel.</div>
+    <button class="btn-continuar" onclick="goPlanes()">Continuar</button>
+  </div>
+
+  <footer>© 2025 ZenCredit — Derechos Reservados</footer>
+</section>
+
+
+<!-- ============== PAGE 2: PLANES ============== -->
+<section id="planesPage">
+  <h1 style="font-size:3rem;color:#00fff7;">Planes Disponibles</h1>
+  <div class="card-container">
+
+    <div class="plan-card">
+      <div class="plan-title">ZenHome Page</div>
+      <div class="plan-price">$160</div>
+      <p>Página profesional moderna y optimizada.</p>
+      <button class="plan-btn" onclick="pagar('160')">Pagar</button>
+    </div>
+
+    <div class="plan-card">
+      <div class="plan-title">ZenWeb +</div>
+      <div class="plan-price">$270</div>
+      <p>Web completa con funciones avanzadas.</p>
+      <button class="plan-btn" onclick="pagar('270')">Pagar</button>
+    </div>
+
+    <div class="plan-card">
+      <div class="plan-title">ZenStore</div>
+      <div class="plan-price">$420</div>
+      <p>Tienda online lista para vender.</p>
+      <button class="plan-btn" onclick="pagar('420')">Pagar</button>
+    </div>
+
+  </div>
+
+  <button class="btn-next" onclick="goResenas()">Ver Reseñas</button>
+</section>
+
+
+<!-- ============== PAGE 3: RESEÑAS ============== -->
+<section id="resenasPage">
+  <h1 style="font-size:3rem;color:#00fff7;">Reseñas Reales</h1>
+
+  <div class="review-slider">
+    <div class="track">
+      <div class="review-box">“Excelente servicio, mi negocio creció bastante.” — Carlos R.</div>
+      <div class="review-box">“Web rápida y hermosa, gracias ZenSite.” — María L.</div>
+      <div class="review-box">“Atención brutal y resultados reales.” — Jenifer O.</div>
+      <div class="review-box">“La tienda online quedó demasiado dura.” — Elías M.</div>
+      <div class="review-box">“Me entregaron en 48 horas, brutal.” — Sofía G.</div>
+      <div class="review-box">“Servicio serio y profesional.” — Daniel T.</div>
+    </div>
+  </div>
+
+  <button class="btn-next" onclick="goWhatsapp()">Enviar Información del Negocio</button>
+</section>
+
+
+<script>
+function goPlanes() {
+  hero.style.left = "-100%";
+  planesPage.style.left = "0%";
+}
+
+function goResenas() {
+  planesPage.style.left = "-100%";
+  resenasPage.style.left = "0%";
+}
+
+function goWhatsapp() {
+  window.location.href = "https://wa.me/15027942412?text=Hola%20vengo%20de%20ZenSite%20Pro%20y%20quiero%20enviar%20la%20información%20de%20mi%20negocio.";
+}
+
+function pagar(plan) {
+  if (plan === '160') window.location.href = 'https://buy.stripe.com/fZufZa1Dk3z50OF6DOfUQ04';
+  if (plan === '270') window.location.href = 'https://buy.stripe.com/7sY7sE5TAedJ9lb9Q0fUQ05';
+  if (plan === '420') window.location.href = 'https://buy.stripe.com/14A8wI2Ho8Tp40Rd2cfUQ06';
+}
+</script>
+
+</body>
+</html>
